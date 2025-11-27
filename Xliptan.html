@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRITICAL INTRUSION DETECTED - UNAUTHORIZED ACCESS</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ff0000; /* Deep red for danger */
+            font-family: 'Consolas', 'Monaco', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            animation: backgroundPulse 5s infinite alternate; /* Subtle background pulse */
+        }
+
+        @keyframes backgroundPulse {
+            0% { background-color: #000000; }
+            100% { background-color: #1a0000; }
+        }
+
+        .glitch-text {
+            animation: glitch 1s linear infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; transform: translate(0); }
+            25% { text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; transform: translate(1px, -1px); }
+            50% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; transform: translate(-1px, 1px); }
+            75% { text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; transform: translate(1px, 1px); }
+            100% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; transform: translate(0); }
+        }
+
+        .container {
+            border: 3px solid #ff0000; /* Thicker, more menacing border */
+            padding: 60px;
+            max-width: 800px;
+            background-color: #0a0a0a;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.7); /* Larger, more intense glow */
+            position: relative;
+            z-index: 1;
+            transform: scale(1);
+            animation: borderPulse 1.5s infinite alternate, shake 0.5s infinite alternate; /* Border pulse and subtle shake */
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: #ff0000; box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); }
+            100% { border-color: #8b0000; box-shadow: 0 0 60px rgba(255, 0, 0, 0.9); }
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            50% { transform: translateX(0); }
+            75% { transform: translateX(2px); }
+            100% { transform: translateX(0); }
+        }
+
+        h1 {
+            color: #ff0000;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: textFlicker 0.1s infinite alternate; /* Rapid text flicker */
+        }
+        @keyframes textFlicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ff0000;
+            display: inline-block;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            animation: textShadowPulse 2s infinite alternate;
+        }
+        @keyframes textShadowPulse {
+            0% { text-shadow: 0 0 5px #fff; }
+            100% { text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+        }
+
+        p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #d0d0d0;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #ffff00; /* Yellow for critical warnings */
+            font-weight: bold;
+            text-shadow: 0 0 10px #ffff00;
+        }
+
+        .team-name {
+            color: #00ff00; /* Green for authorization */
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 15px #00ff00;
+        }
+
+        .btn-group {
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #ff0000;
+            margin: 15px;
+            display: inline-block;
+            transition: 0.2s ease-in-out;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-enter {
+            background-color: transparent;
+            color: #ff0000;
+        }
+        .btn-enter:hover {
+            background-color: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        .btn-leave {
+            background-color: #00ff00;
+            color: #000;
+            border: 2px solid #00ff00;
+        }
+        .btn-leave:hover {
+            background-color: #fff;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+            transform: scale(1.05);
+        }
+
+        #status {
+            margin-top: 30px;
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.4rem;
+            animation: statusFlicker 0.1s infinite alternate;
+            text-shadow: 0 0 15px #ff0000;
+        }
+        @keyframes statusFlicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0,0,0,0.2),
+                rgba(0,0,0,0.2) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        #error-audio {
+            display: none; /* Hide the audio player */
+        }
+
+    </style>
+</head>
+<body>
+    <audio id="error-audio" loop>
+        <source src="alert_sound.mp3" type="audio/mpeg">
+        <source src="alert_sound.wav" type="audio/wav">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h1 class="glitch-text">!!! INTRUSION ALERT !!!</h1>
+        <h2><span class="glitch-text">CRITICAL SECURITY BREACH DETECTED</span></h2>
+        
+        <p>This access point is under <span class="highlight">EXTREME PROTECTION</span> for:</p>
+        <p class="team-name">-- XLIPTAN'S TEAM ONLY --</p>
+        
+        <br>
+        <p>
+            Your current IP address and system signature have been <span class="highlight">IDENTIFIED</span> and <span class="highlight">LOCKED</span>.
+        </p>
+        <p>
+            <span class="highlight">UNAUTHORIZED ACCESS</span> is not merely prohibited; it is an act of <span class="highlight">CYBER-WARFARE</span>.
+            Any attempt to proceed will result in an <span class="highlight">IMMEDIATE AND IRREVERSIBLE REDIRECT</span>
+            to unindexed sectors of the <span class="highlight">TOR NETWORK (DEEP/DARK WEB)</span>.
+            Your digital footprint will be <span class="highlight">ERASED</span> from conventional networks.
+        </p>
+        <p>
+            The consequences will be <span class="highlight">PERMANENT</span> and <span class="highlight">UNTREACEABLE</span>.
+        </p>
+
+        <div class="btn-group">
+            <a href="https://www.google.com" class="btn btn-leave">ABORT AND DISCONNECT NOW</a>
+            
+            <button onclick="triggerHorrorProtocol()" class="btn btn-enter">I AM XLIPTAN'S TEAM - PROCEED</button>
+        </div>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('error-audio');
+            // Attempt to play audio, but browsers often block autoplay until user interaction
+            const playAudio = () => {
+                if (audio) {
+                    audio.volume = 0.4; // Set volume to 40%
+                    audio.play().catch(e => console.log("Audio autoplay blocked:", e));
+                }
+            };
+            
+            // Play audio on any user interaction with the document
+            document.body.addEventListener('click', playAudio, { once: true });
+            document.body.addEventListener('keydown', playAudio, { once: true });
+        });
+
+        function triggerHorrorProtocol() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = "<span class='glitch-text'>INITIATING VERIFICATION PROTOCOL...</span>";
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = "<span class='glitch-text'>IDENTITY MISMATCH. UNRECOGNIZED SIGNATURE.</span>";
+                statusDiv.style.color = '#ffff00'; // Yellow for critical warning
+            }, 1500);
+
+            setTimeout(() => {
+                statusDiv.innerHTML = "<span class='glitch-text'>WARNING: COUNTERMEASURES ENGAGED. IRREVERSIBLE ACTION.</span>";
+                statusDiv.style.color = '#ff0000'; // Red for severe
+            }, 3000);
+
+            setTimeout(() => {
+                statusDiv.innerHTML = "<span class='glitch-text'>REDIRECTING TO UNSECURED NODE: TOR PROTOCOL ACTIVATED... GOODBYE.</span>";
+                statusDiv.style.color = '#8b0000'; // Darker red for finality
+                // This is where you would *attempt* to redirect.
+                // For actual safety, this will just be an alert, as browsers prevent forced Tor launches.
+                alert("CRITICAL ERROR: Forced Redirect Initiated to Deep Web. You have been warned.");
+                // In a real (malicious) scenario, this might try to open a specific onion link,
+                // but only if Tor browser is already running AND configured to handle such links.
+                // window.location.href = "http://example.onion"; // This will NOT work on standard browsers.
+                
+                // For a truly unsettling visual, you could simulate a browser crash or freeze here
+                // by endlessly looping some animation or making the page unresponsive.
+            }, 5000);
+        }
+    </script>
+
+</body>
+</html>
